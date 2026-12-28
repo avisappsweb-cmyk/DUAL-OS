@@ -1,0 +1,13 @@
+node_modules
+**/node_modules
+**/.venv
+**/__pycache__
+**/*.pyc
+apps/web/dist
+android/.gradle
+android/app/build
+android/build
+storage
+*.db
+*.zip
+.DS_Store

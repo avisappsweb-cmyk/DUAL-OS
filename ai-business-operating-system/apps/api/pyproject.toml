@@ -1,0 +1,46 @@
+[build-system]
+requires = ["setuptools>=75"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "aibios-api"
+version = "0.1.0"
+description = "Autonomous AI Business Operating System API"
+requires-python = ">=3.12"
+dependencies = [
+  "fastapi>=0.115.0",
+  "uvicorn[standard]>=0.34.0",
+  "sqlalchemy>=2.0.36",
+  "alembic>=1.14.0",
+  "psycopg[binary]>=3.2.0",
+  "pydantic>=2.10.0",
+  "pydantic-settings>=2.6.0",
+  "PyJWT>=2.10.0",
+  "bcrypt>=4.2.0",
+  "cryptography>=43.0.0",
+  "email-validator>=2.2.0",
+  "python-multipart>=0.0.20",
+  "httpx>=0.28.0",
+  "redis>=5.2.0",
+  "celery[redis]>=5.4.0",
+  "slowapi>=0.1.9",
+  "pypdf>=5.1.0",
+  "pillow>=11.0.0",
+  "pytesseract>=0.3.13",
+  "langgraph>=0.2.0",
+  "livekit-api>=0.7.0"
+]
+
+[project.optional-dependencies]
+test = [
+  "pytest>=8.3.0",
+  "pytest-cov>=6.0.0"
+]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["app*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
