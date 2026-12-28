@@ -45,6 +45,10 @@ Alternatively, create `apps/web/.env` with:
 VITE_API_BASE_URL=https://api.your-domain.com
 ```
 
+## Login or connection troubleshooting
+
+If the app shows `Unexpected token '<'`, `HTML instead of JSON`, or a similar error, the request reached a web page instead of the API. Set `VITE_API_BASE_URL` to the API origin only, rebuild the web assets, and run `npx cap sync android` again. Confirm `GET /api/health` returns JSON over HTTPS. For web deployments, also confirm the Nginx `/api/` reverse proxy is enabled.
+
 ## 4. Build the APK
 
 Open `android/` in Android Studio and run the debug build, or use the included Gradle wrapper:

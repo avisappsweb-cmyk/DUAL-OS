@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { api, getCookie } from './api'
+import { api, getCookie, normalizeApiBase } from './api'
 
 beforeEach(() => {
   vi.stubGlobal('document', { cookie: 'aibios_csrf=test-csrf' })
@@ -13,6 +13,11 @@ afterEach(() => {
 describe('api client', () => {
   it('reads the CSRF cookie', () => {
     expect(getCookie('aibios_csrf')).toBe('test-csrf')
+  })
+
+  it('normalizes the API base URL', () => {
+    expect(normalizeApiBase('https://api.example.com/')).toBe('https://api.example.com')
+    expect(normalizeApiBase('https://api.example.com/api/')).toBe('https://api.example.com')
   })
 
   it('sends tenant and CSRF headers with credentials', async () => {
@@ -31,5 +36,10 @@ describe('api client', () => {
   it('surfaces provider validation details', async () => {
     vi.stubGlobal('fetch', vi.fn(() => Promise.resolve(new Response(JSON.stringify({ detail: 'Consent required' }), { status: 403, headers: { 'Content-Type': 'application/json' } }))))
     await expect(api('/calls', { method: 'POST', body: '{}' })).rejects.toThrow('Consent required')
+  })
+
+  it('reports HTML responses instead of leaking a JSON parse error', async () => {
+    vi.stubGlobal('fetch', vi.fn(() => Promise.resolve(new Response('<!doctype html><html></html>', { status: 200, headers: { 'Content-Type': 'text/html' } }))))
+    await expect(api('/auth/login', { method: 'POST', body: '{}' })).rejects.toThrow('HTML instead of JSON')
   })
 })
